@@ -35,7 +35,7 @@ const Navbar = () => {
             ดูข้อมูล
           </Link>
           <Link to="/check-data" className="navbar-link">
-            ตรวจสอบข้อมูล
+            ตรวจสอบสิทธิ์
           </Link>
         </div>
 
