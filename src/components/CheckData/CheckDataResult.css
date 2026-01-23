@@ -1,0 +1,385 @@
+.check-data-result {
+  margin-top: 28px;
+}
+
+/* ไม่พบข้อมูล */
+.result-not-found {
+  background: linear-gradient(135deg, var(--white) 0%, var(--gray-50) 100%);
+  border-radius: 16px;
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid #FCA5A5;
+}
+
+.not-found-icon {
+  font-size: 72px;
+  margin-bottom: 20px;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.result-not-found h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-red);
+  margin: 0 0 12px 0;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.result-not-found > p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin: 0 0 28px 0;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.not-found-tips {
+  background: #FEF3C7;
+  border: 2px solid #FCD34D;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.not-found-tips p {
+  font-size: 16px;
+  font-weight: 700;
+  color: #92400E;
+  margin: 0 0 12px 0;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.not-found-tips ul {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.not-found-tips li {
+  font-size: 15px;
+  color: #92400E;
+  margin: 8px 0;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  font-weight: 500;
+}
+
+/* พบหลายคน */
+.result-multiple {
+  background: linear-gradient(135deg, var(--white) 0%, var(--gray-50) 100%);
+  border-radius: 16px;
+  padding: 40px 36px;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid #FCD34D;
+}
+
+.multiple-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.multiple-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.multiple-header h3 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #D97706;
+  margin: 0 0 8px 0;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.multiple-header p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin: 0;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.multiple-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.person-card-mini {
+  background: var(--white);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.person-card-mini:hover {
+  border-color: var(--primary-gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-2px);
+}
+
+.person-number {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary-gold);
+  min-width: 40px;
+  text-align: center;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.person-info-mini {
+  flex: 1;
+}
+
+.person-unit-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+  color: var(--white);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.person-name-mini {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.person-details-mini {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  font-weight: 500;
+}
+
+.person-details-mini span {
+  margin-right: 12px;
+}
+
+/* พบ 1 คน */
+.result-found {
+  background: linear-gradient(135deg, var(--white) 0%, var(--gray-50) 100%);
+  border-radius: 16px;
+  padding: 40px 36px;
+  box-shadow: var(--shadow-xl);
+  border: 2px solid #6EE7B7;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-found::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #10B981 0%, #059669 100%);
+}
+
+.found-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.found-icon {
+  font-size: 72px;
+  margin-bottom: 16px;
+  animation: bounceIn 0.6s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.found-header h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #059669;
+  margin: 0;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.person-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+/* หน่วยที่ - เน้นแสดง */
+.person-unit-main {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+  color: var(--white);
+  padding: 32px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.unit-icon {
+  font-size: 56px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.unit-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.unit-label {
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.9;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.unit-value {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.unit-badge-main {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+/* รายละเอียด */
+.person-details-section {
+  padding: 32px 28px;
+}
+
+.person-details-section h4 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 24px 0;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--primary-gold-light);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+.detail-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+
+/* ปุ่มดำเนินการ */
+.person-actions {
+  padding: 24px 28px;
+  border-top: 2px solid var(--border-color);
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.action-btn {
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid;
+}
+
+.print-btn {
+  background: linear-gradient(135deg, var(--primary-gold) 0%, var(--primary-gold-dark) 100%);
+  color: var(--white);
+  border-color: var(--primary-gold-dark);
+}
+
+.print-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .result-not-found,
+  .result-multiple,
+  .result-found {
+    padding: 32px 24px;
+  }
+
+  .person-unit-main {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .unit-value {
+    font-size: 28px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .person-actions {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+}
+
+/* Print styles */
+@media print {
+  .person-actions {
+    display: none;
+  }
+}

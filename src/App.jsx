@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import AddDataPage from './pages/AddDataPage';
 import ViewDataPage from './pages/ViewDataPage';
+import CheckDataPage from './pages/CheckDataPage';
 import './App.css';
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
                         <Route path="/" element={<HomePage />} />
                         <Route path="/add-data" element={<AddDataPage />} />
                         <Route path="/view-data" element={<ViewDataPage />} />
+                        <Route path="/check-data" element={<CheckDataPage />} />
                         <Route path="*" element={<Navigate to="/" replace />} />
                       </Routes>
                     </main>
