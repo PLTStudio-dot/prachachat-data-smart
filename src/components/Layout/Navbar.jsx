@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { logout as logoutService } from '../../services/authService';
 import { useAuth } from '../../hooks/useAuth';
@@ -8,6 +8,7 @@ import './Navbar.css';
 const Navbar = () => {
   const navigate = useNavigate();
   const { logout } = useAuth();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleLogout = () => {
     const result = logoutService();
@@ -17,37 +18,65 @@ const Navbar = () => {
     }
   };
 
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="navbar-logo">
+        <Link to="/" className="navbar-logo" onClick={closeMenu}>
           📊 ระบบเก็บข้อมูลส่วนบุคคล
         </Link>
 
-        <div className="navbar-menu">
-          <Link to="/" className="navbar-link">
-            หน้าแรก
+        {/* Hamburger Button */}
+        <button 
+          className={`hamburger ${isMenuOpen ? 'active' : ''}`}
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        {/* Menu */}
+        <div className={`navbar-menu ${isMenuOpen ? 'active' : ''}`}>
+          <Link to="/" className="navbar-link" onClick={closeMenu}>
+            🏠 หน้าแรก
           </Link>
-          <Link to="/add-data" className="navbar-link">
-            เพิ่มข้อมูล
+          <Link to="/add-data" className="navbar-link" onClick={closeMenu}>
+            ➕ เพิ่มข้อมูล
           </Link>
-          <Link to="/view-data" className="navbar-link">
-            ดูข้อมูล
+          <Link to="/view-data" className="navbar-link" onClick={closeMenu}>
+            📋 ดูข้อมูล
           </Link>
-          <Link to="/check-data" className="navbar-link">
-            ตรวจสอบสิทธิ์
+          <Link to="/check-data" className="navbar-link" onClick={closeMenu}>
+            🔍 ตรวจสอบสิทธิ์
           </Link>
+
+          <div className="navbar-actions">
+            <Button 
+              variant="outline" 
+              size="small" 
+              onClick={() => {
+                handleLogout();
+                closeMenu();
+              }}
+            >
+              🚪 ออกจากระบบ
+            </Button>
+          </div>
         </div>
 
-        <div className="navbar-actions">
-          <Button 
-            variant="outline" 
-            size="small" 
-            onClick={handleLogout}
-          >
-            ออกจากระบบ
-          </Button>
-        </div>
+        {/* Overlay สำหรับ Mobile */}
+        {isMenuOpen && (
+          <div className="navbar-overlay" onClick={closeMenu}></div>
+        )}
       </div>
     </nav>
   );

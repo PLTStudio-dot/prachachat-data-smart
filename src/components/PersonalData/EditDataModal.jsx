@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Input from '../Common/Input';
 import Button from '../Common/Button';
 import Modal from '../Common/Modal';
-import { TITLE_OPTIONS, GENDER_OPTIONS, MESSAGES } from '../../utils/constants';
+import { TITLE_OPTIONS, GENDER_OPTIONS, UNIT_OPTIONS, MESSAGES } from '../../utils/constants';
 import { validatePersonalData, sanitizeData } from '../../utils/validation';
 import { checkDuplicateForEdit, createDuplicateMessage } from '../../utils/duplicateCheck';
 import { usePersonalData } from '../../hooks/usePersonalData';
@@ -17,7 +17,8 @@ const EditDataModal = ({ isOpen, onClose, data, allData }) => {
     lastName: '',
     phone: '',
     gender: '',
-    address: ''
+    address: '',
+    unit: ''
   });
 
   const [errors, setErrors] = useState({});
@@ -34,7 +35,8 @@ const EditDataModal = ({ isOpen, onClose, data, allData }) => {
         lastName: data.lastName || '',
         phone: data.phone || '',
         gender: data.gender || '',
-        address: data.address || ''
+        address: data.address || '',
+        unit: data.unit || ''
       });
     }
   }, [data]);
@@ -184,6 +186,28 @@ const EditDataModal = ({ isOpen, onClose, data, allData }) => {
                   ))}
                 </select>
                 {errors.gender && <span className="error-text">{errors.gender}</span>}
+              </div>
+
+              {/* หน่วย */}
+              <div className="form-group">
+                <label htmlFor="edit-unit" className="form-label">
+                  หน่วย <span className="required">*</span>
+                </label>
+                <select
+                  id="edit-unit"
+                  name="unit"
+                  value={formData.unit}
+                  onChange={handleChange}
+                  className={`form-select ${errors.unit ? 'error' : ''}`}
+                >
+                  <option value="">เลือกหน่วย</option>
+                  {UNIT_OPTIONS.map(option => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                {errors.unit && <span className="error-text">{errors.unit}</span>}
               </div>
 
               {/* ที่อยู่ */}

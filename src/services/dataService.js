@@ -181,6 +181,11 @@ export const filterData = (filters) => {
       dataList = dataList.filter(item => item.gender === filters.gender);
     }
     
+    // กรองตามหน่วย
+    if (filters.unit && filters.unit !== '') {
+      dataList = dataList.filter(item => item.unit === filters.unit);
+    }
+    
     // ค้นหาตามชื่อ
     if (filters.searchText && filters.searchText.trim() !== '') {
       const searchLower = filters.searchText.toLowerCase();

@@ -53,6 +53,11 @@ export const validatePersonalData = (formData) => {
     errors.address = 'กรุณากรอกที่อยู่';
   }
 
+  // ตรวจสอบหน่วย
+  if (!isNotEmpty(formData.unit)) {
+    errors.unit = 'กรุณาเลือกหน่วย';
+  }
+
   return {
     isValid: Object.keys(errors).length === 0,
     errors
@@ -93,6 +98,7 @@ export const sanitizeData = (formData) => {
     lastName: formData.lastName?.trim() || '',
     phone: formData.phone?.trim() || '',
     gender: formData.gender?.trim() || '',
-    address: formData.address?.trim() || ''
+    address: formData.address?.trim() || '',
+    unit: formData.unit?.trim() || ''
   };
 };

@@ -52,7 +52,7 @@ const DataTable = ({ data = [] }) => {
   if (data.length === 0) {
     return (
       <div className="data-table-empty">
-        <p>📭 ไม่มีข้อมูล</p>
+        <p>🔭 ไม่มีข้อมูล</p>
       </div>
     );
   }
@@ -68,6 +68,7 @@ const DataTable = ({ data = [] }) => {
               <th>ชื่อ-นามสกุล</th>
               <th>เบอร์โทรศัพท์</th>
               <th>เพศ</th>
+              <th>หน่วย</th>
               <th>ที่อยู่</th>
               <th>จัดการ</th>
             </tr>
@@ -80,6 +81,7 @@ const DataTable = ({ data = [] }) => {
                 <td>{item.firstName} {item.lastName}</td>
                 <td>{item.phone}</td>
                 <td>{item.gender}</td>
+                <td>{item.unit || '-'}</td>
                 <td className="address-cell">{item.address}</td>
                 <td>
                   <div className="action-buttons">

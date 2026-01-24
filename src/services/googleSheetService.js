@@ -1,6 +1,7 @@
 /**
  * Google Sheets Service - Full CRUD Support with CORS Fix
  * ใช้ GET requests แทน POST เพื่อหลีกเลี่ยง CORS issues
+ * รองรับ 8 คอลัมน์: ID, คำนำหน้า, ชื่อ, นามสกุล, เบอร์โทร, เพศ, ที่อยู่, หน่วย
  */
 
 const GOOGLE_SHEET_API_KEY = import.meta.env.VITE_GOOGLE_SHEET_API_KEY;
@@ -30,7 +31,7 @@ export const fetchAllDataFromSheet = async () => {
       };
     }
 
-    const range = `${SHEET_NAME}!A:G`;
+    const range = `${SHEET_NAME}!A:H`; // 8 คอลัมน์
     const url = `https://sheets.googleapis.com/v4/spreadsheets/${GOOGLE_SHEET_ID}/values/${range}?key=${GOOGLE_SHEET_API_KEY}`;
     
     const response = await fetch(url);
@@ -61,6 +62,7 @@ export const fetchAllDataFromSheet = async () => {
         phone: row[4] || '',
         gender: row[5] || '',
         address: row[6] || '',
+        unit: row[7] || '',
         source: 'google_sheet'
       };
     });
@@ -102,7 +104,8 @@ export const addDataToSheet = async (data) => {
       lastName: data.lastName || '',
       phone: data.phone || '',
       gender: data.gender || '',
-      address: data.address || ''
+      address: data.address || '',
+      unit: data.unit || ''
     });
 
     const url = `${APPS_SCRIPT_URL}?${params.toString()}`;
@@ -155,7 +158,8 @@ export const updateDataInSheet = async (id, data) => {
       lastName: data.lastName || '',
       phone: data.phone || '',
       gender: data.gender || '',
-      address: data.address || ''
+      address: data.address || '',
+      unit: data.unit || ''
     });
 
     const url = `${APPS_SCRIPT_URL}?${params.toString()}`;
@@ -298,5 +302,5 @@ export const testConnection = async () => {
  * สร้าง Template Header สำหรับ Google Sheet
  */
 export const getSheetHeaderTemplate = () => {
-  return ['ID', 'คำนำหน้า', 'ชื่อ', 'นามสกุล', 'เบอร์โทร', 'เพศ', 'ที่อยู่'];
+  return ['ID', 'คำนำหน้า', 'ชื่อ', 'นามสกุล', 'เบอร์โทร', 'เพศ', 'ที่อยู่', 'หน่วย'];
 };

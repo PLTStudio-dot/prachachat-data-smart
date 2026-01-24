@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import Input from '../Common/Input';
 import Button from '../Common/Button';
-import { TITLE_OPTIONS, GENDER_OPTIONS } from '../../utils/constants';
+import { TITLE_OPTIONS, GENDER_OPTIONS, UNIT_OPTIONS } from '../../utils/constants';
 import './DataFilter.css';
 
 const DataFilter = ({ onFilter, onReset }) => {
   const [filters, setFilters] = useState({
     title: '',
     gender: '',
+    unit: '',
     searchText: ''
   });
 
@@ -29,6 +30,7 @@ const DataFilter = ({ onFilter, onReset }) => {
     setFilters({
       title: '',
       gender: '',
+      unit: '',
       searchText: ''
     });
     
@@ -79,6 +81,27 @@ const DataFilter = ({ onFilter, onReset }) => {
           >
             <option value="">ทั้งหมด</option>
             {GENDER_OPTIONS.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* หน่วย */}
+        <div className="filter-group">
+          <label htmlFor="filter-unit" className="filter-label">
+            หน่วย
+          </label>
+          <select
+            id="filter-unit"
+            name="unit"
+            value={filters.unit}
+            onChange={handleChange}
+            className="filter-select"
+          >
+            <option value="">ทั้งหมด</option>
+            {UNIT_OPTIONS.map(option => (
               <option key={option.value} value={option.value}>
                 {option.label}
               </option>

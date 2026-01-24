@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Input from '../Common/Input';
 import Button from '../Common/Button';
 import Modal from '../Common/Modal';
-import { TITLE_OPTIONS, GENDER_OPTIONS, MESSAGES } from '../../utils/constants';
+import { TITLE_OPTIONS, GENDER_OPTIONS, UNIT_OPTIONS, MESSAGES } from '../../utils/constants';
 import { validatePersonalData, sanitizeData } from '../../utils/validation';
 import { checkDuplicateName, createDuplicateMessage } from '../../utils/duplicateCheck';
 import { usePersonalData } from '../../hooks/usePersonalData';
@@ -17,7 +17,8 @@ const AddDataForm = ({ onSuccess }) => {
     lastName: '',
     phone: '',
     gender: '',
-    address: ''
+    address: '',
+    unit: ''
   });
 
   const [errors, setErrors] = useState({});
@@ -85,7 +86,8 @@ const AddDataForm = ({ onSuccess }) => {
         lastName: '',
         phone: '',
         gender: '',
-        address: ''
+        address: '',
+        unit: ''
       });
 
       // เรียก callback ถ้ามี
@@ -110,7 +112,8 @@ const AddDataForm = ({ onSuccess }) => {
       lastName: '',
       phone: '',
       gender: '',
-      address: ''
+      address: '',
+      unit: ''
     });
     setErrors({});
   };
@@ -197,6 +200,28 @@ const AddDataForm = ({ onSuccess }) => {
               ))}
             </select>
             {errors.gender && <span className="error-text">{errors.gender}</span>}
+          </div>
+
+          {/* หน่วย */}
+          <div className="form-group">
+            <label htmlFor="unit" className="form-label">
+              หน่วย <span className="required">*</span>
+            </label>
+            <select
+              id="unit"
+              name="unit"
+              value={formData.unit}
+              onChange={handleChange}
+              className={`form-select ${errors.unit ? 'error' : ''}`}
+            >
+              <option value="">เลือกหน่วย</option>
+              {UNIT_OPTIONS.map(option => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            {errors.unit && <span className="error-text">{errors.unit}</span>}
           </div>
 
           {/* ที่อยู่ */}
